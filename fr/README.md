@@ -15,7 +15,7 @@ Prévoyez Stash 0.32.1, une base SQLite locale et **Python 3.10 ou plus récent*
 3. Installez **Photo Review**. Actualisez le navigateur et ouvrez le lien du plugin ou la page `/photo-review` sur votre instance.
 4. L’anglais est activé par défaut. Cochez **Utiliser le français** dans les paramètres du plugin, puis actualisez la page. Le choix concerne toute l’instance.
 
-Pour une installation manuelle, extrayez les quatre fichiers du ZIP dans le sous-dossier `photo_review` du dossier des plugins. Rechargez les plugins et actualisez la page. Évitez deux installations portant le même identifiant.
+Pour une installation manuelle, extrayez tous les fichiers du ZIP dans le sous-dossier `photo_review` du dossier des plugins. Rechargez les plugins et actualisez la page. Évitez deux installations portant le même identifiant.
 
 ## Examiner la bibliothèque
 

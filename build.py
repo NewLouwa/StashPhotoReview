@@ -13,8 +13,9 @@ assert "version: " + version in (root / "src/photo_review.yml").read_text(
     encoding="utf8"
 )
 with ZipFile(package, "w") as bundle:
-    for name in ("photo_review.yml", "review.py", "review.css", "review.js"):
-        data = (root / "src" / name).read_bytes().replace(b"\r\n", b"\n")
+    for name in ("photo_review.yml", "review.py", "review.css", "review.js", "LICENSE"):
+        source = root / name if name == "LICENSE" else root / "src" / name
+        data = source.read_bytes().replace(b"\r\n", b"\n")
         info = ZipInfo(name)
         info.create_system = 3
         info.external_attr = 0o100644 << 16
