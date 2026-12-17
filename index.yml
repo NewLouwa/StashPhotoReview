@@ -1,0 +1,9 @@
+- id: photo_review
+  name: Photo Review
+  metadata:
+    description: Review image exclusions, sprite copies and suggested galleries. Requires Python 3.10+.
+  version: "2.0.0-beta.1"
+  date: "2026-12-17 00:00:00"
+  path: photo_review.zip
+  sha256: 2b749076c638f2e38f1f5ed02f50fabfc695cb0848b7a0d69616b0557d71216a
+  requires: []
