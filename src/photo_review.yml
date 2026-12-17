@@ -1,0 +1,35 @@
+name: "Photo Review / Tri photo"
+description: "Open the link to review sprites and galleries. Utilisez le lien pour examiner les sprites et les galeries."
+url: "/photo-review"
+version: 2.0.0-beta.1
+ui:
+  javascript:
+    - review.js
+  css:
+    - review.css
+exec:
+  - python
+  - "-B"
+  - "{pluginDir}/review.py"
+interface: raw
+settings:
+  allow_changes:
+    displayName: "Enable library changes / Autoriser les modifications"
+    description: "Off by default. Unlocks gallery creation and file restoration. Autorise la création de galeries et la restauration. Désactivé par défaut."
+    type: BOOLEAN
+  french:
+    displayName: "Use French / Utiliser le français"
+    description: "English by default. Refresh Photo Review after saving. Anglais par défaut. Actualisez Tri photo après enregistrement."
+    type: BOOLEAN
+  allow_delete:
+    displayName: "Allow verified copy deletion / Autoriser la suppression des copies vérifiées"
+    description: "Off by default. Requires sprite and VTT checks, backup and confirmation. Désactivée par défaut. Vérification du sprite et du VTT, sauvegarde et confirmation obligatoires."
+    type: BOOLEAN
+  prefix:
+    displayName: "Gallery title prefix / Préfixe des nouvelles galeries"
+    description: "Defaults to Collection. Titles remain editable. Par défaut, Collection. Les titres restent modifiables."
+    type: STRING
+  no_preview:
+    displayName: "Disable thumbnails / Désactiver les miniatures"
+    description: "Only affects Photo Review. Concerne uniquement Tri photo. Aucun changement de génération."
+    type: BOOLEAN

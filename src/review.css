@@ -1,0 +1,88 @@
+#photo-review {
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 18px 5rem;
+  color: #e5edf6;
+}
+#photo-review :is(header, article, nav, .tr-row, .tr-thumbs) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#photo-review .tr-grow {
+  flex: 1;
+  min-width: 170px;
+  overflow-wrap: anywhere;
+}
+#photo-review :is(nav, .tr-row, h3) {
+  margin: 18px 0;
+}
+#photo-review section {
+  padding: clamp(12px, 3vw, 26px);
+  background: #172331;
+  border: 1px solid #334455;
+  border-radius: 14px;
+}
+#photo-review article {
+  padding: 16px 0;
+  border-bottom: 1px solid #344556;
+}
+#photo-review article p {
+  margin: 3px 0;
+}
+#photo-review p {
+  color: #bdcddd;
+}
+#photo-review :is(small, a) {
+  color: #72dfce;
+}
+#photo-review small {
+  letter-spacing: 1px;
+}
+#photo-review :is(button, input) {
+  background: #263b50;
+  padding: 9px 14px;
+  border: 1px solid #425b74;
+  border-radius: 8px;
+  color: #f2f6ff;
+  max-width: 100%;
+}
+#photo-review button:hover {
+  border-color: #82ebdd;
+}
+#photo-review button:disabled {
+  opacity: 0.5;
+}
+#photo-review input {
+  flex: 1;
+  min-width: 180px;
+}
+#photo-review button.tr-main {
+  background: #75decd;
+  color: #102637;
+  font-weight: 600;
+}
+#photo-review button.tr-on {
+  color: #87ebda;
+  border-color: #65cbbc;
+}
+#photo-review button.tr-danger {
+  background: #a32d43;
+}
+#photo-review img {
+  width: 112px;
+  height: 90px;
+  object-fit: contain;
+  background: #101a25;
+  border-radius: 6px;
+}
+#photo-review aside {
+  background: #234454;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+#photo-review aside[role="alert"] {
+  background: #723040;
+}

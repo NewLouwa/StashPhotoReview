@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+*.db
+*.log
+*.zip
+dist/
+photo-review-state/
+.env*
+audit.json
+config.yml
+node_modules/
