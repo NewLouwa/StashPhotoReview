@@ -4,18 +4,28 @@
 
 Examinez les planches contact et les copies de sprites, masquez les images techniques et regroupez les séries de photos. Le plugin démarre en **lecture seule**. Les exclusions sont facultatives et propres au navigateur.
 
-![Exclusions sur une bibliothèque fictive](../screenshots/exclusions.png)
+![Tri photo dans Docker avec données fictives et miniatures masquées](../screenshots/exclusions-fr.png)
 
-## Installer la bêta
+## Installer ou mettre à jour
 
-Prévoyez Stash 0.32.1, une base SQLite locale et **Python 3.10 ou plus récent** accessible à Stash. Aucune dépendance pip. Avec Docker, Python doit fonctionner dans le conteneur Stash. Le plugin interroge le schéma interne de la base en lecture seule. Une autre version de Stash peut nécessiter des adaptations.
+Prévoyez Stash 0.32.1, une base SQLite locale et Python 3.10 ou plus récent accessible à Stash. Aucun paquet pip à installer. Sous Docker, Python doit être présent **dans le conteneur**. L’image officielle x86-64 testée l’inclut déjà.
 
-1. Ouvrez Paramètres → Plugins. Activez le mode avancé si nécessaire.
-2. Ajoutez une source en copiant l’adresse de [cet index](https://raw.githubusercontent.com/NewLouwa/StashPhotoReview/source/index.yml).
-3. Installez **Photo Review**. Actualisez le navigateur et ouvrez le lien du plugin ou la page `/photo-review` sur votre instance.
-4. L’anglais est activé par défaut. Cochez **Utiliser le français** dans les paramètres du plugin, puis actualisez la page. Le choix concerne toute l’instance.
+1. Dans **Paramètres → Plugins → Plugins disponibles**, ajoutez une seule fois la source commune **NewLouwa**. Indiquez `newlouwa` comme chemin local et collez l’adresse ci-dessous. Si vous avez déjà cette source, passez à l’étape suivante.
 
-Pour une installation manuelle, extrayez tous les fichiers du ZIP dans le sous-dossier `photo_review` du dossier des plugins. Rechargez les plugins et actualisez la page. Évitez deux installations portant le même identifiant.
+   ```text
+   https://newlouwa.github.io/Stash-Plugins/index.yml
+   ```
+
+2. Sélectionnez **Photo Review / Tri photo**, cliquez sur **Installer** puis actualisez le navigateur.
+3. Ouvrez le lien du plugin ou la page `/photo-review`. Pour passer toute l’instance en français, cochez **Utiliser le français** puis actualisez.
+
+**Mises à jour** — Dans **Plugins installés**, recherchez les mises à jour, sélectionnez Photo Review, cliquez sur **Mettre à jour** puis actualisez. Activez le mode avancé si l’onglet est masqué.
+
+**Déjà installé ?** Gardez une seule copie de `photo_review`. Une installation depuis l’ancienne source y reste rattachée. Sauvegardez la configuration de Stash, les réglages du plugin et les sauvegardes de restauration avant de changer de source. Retirez uniquement l’ancien plugin par sa méthode d’installation d’origine, puis installez-le depuis la source commune. Gardez les variantes privées séparées.
+
+**Installation manuelle de secours** — Extrayez le [ZIP de la bêta](https://github.com/NewLouwa/StashPhotoReview/releases/download/v2.0.0-beta.1/photo_review.zip) dans un sous-dossier `photo_review` du dossier des plugins. Rechargez les plugins et actualisez le navigateur. Les mises à jour restent manuelles.
+
+Tests réalisés sur Stash 0.32.1 sous Windows, Linux x86-64 et Docker officiel x86-64. Le plugin lit le schéma interne de SQLite qui peut évoluer selon la version.
 
 ## Examiner la bibliothèque
 

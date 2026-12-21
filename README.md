@@ -4,18 +4,28 @@
 
 Review contact sheets and sprite copies, control what appears in Images, and turn numbered photo series into galleries. The plugin starts in **read-only mode**. All exclusions are opt-in and stored in your browser.
 
-![Photo Review with a synthetic library](screenshots/exclusions.png)
+![Photo Review in Docker with synthetic data and hidden thumbnails](screenshots/exclusions.png)
 
-## Install the beta
+## Install or update
 
-Use Stash 0.32.1 with a local SQLite database and **Python 3.10 or newer** available to Stash. No pip dependencies. In Docker, Python must run inside the Stash container. This release uses Stash’s internal database schema for read-only queries. Other Stash versions may require changes.
+Use Stash 0.32.1 with local SQLite and Python 3.10+ available to Stash. No pip packages are needed. In Docker, Python must be available **inside the container**. The official x86-64 image tested here already includes it.
 
-1. Open Settings → Plugins. Enable Advanced Mode if the tab is hidden.
-2. Add a package source using [this index](https://raw.githubusercontent.com/NewLouwa/StashPhotoReview/source/index.yml). Copy the link address into the source URL field.
-3. Install **Photo Review**. Reload the browser and open the link beside the plugin name, or visit `/photo-review` on the Stash server.
-4. English is the default. Enable **Use French** in plugin settings and refresh the page to switch the whole instance to French.
+1. In **Settings → Plugins → Available Plugins**, add the shared source **NewLouwa** once. Set the local path to `newlouwa` and paste the URL below. Skip this step if you already use this source.
 
-For manual installation, extract all files from `photo_review.zip` into a dedicated `photo_review` directory inside your plugin folder. Reload plugins and refresh the browser. Avoid installing two copies with the same ID.
+   ```text
+   https://newlouwa.github.io/Stash-Plugins/index.yml
+   ```
+
+2. Select **Photo Review / Tri photo**, click **Install**, then refresh the browser.
+3. Open the link beside the plugin name or visit `/photo-review`. Enable **Use French** and refresh for French across the instance.
+
+**Updates** — In **Installed Plugins**, check for updates, select Photo Review, click **Update** and refresh. If the tab is hidden, enable Advanced Mode.
+
+**Already installed?** Keep a single copy of `photo_review`. An installation from the previous source keeps its original source. Back up your Stash configuration, plugin settings and recovery files before switching. Remove only the previous plugin via its original installation method, then install from the shared source. Keep private builds separate.
+
+**Manual fallback** — Extract the [release ZIP](https://github.com/NewLouwa/StashPhotoReview/releases/download/v2.0.0-beta.1/photo_review.zip) into a dedicated `photo_review` folder under Plugins, reload plugins and refresh. Manual copies require manual updates.
+
+Tested on Stash 0.32.1 for Windows, Linux x86-64 and official Docker x86-64. The plugin reads the internal SQLite schema, which may change between releases.
 
 ## Review your library
 
