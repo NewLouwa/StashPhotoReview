@@ -1,44 +1,58 @@
 # Photo Review for Stash
 
-[Français](fr/README.md) · [Safety](SECURITY.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
+[Français](fr/README.md) · [Safety](SECURITY.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)
 
-Review contact sheets and sprite copies, control what appears in Images, and turn numbered photo series into galleries. The plugin starts in **read-only mode**. All exclusions are opt-in and stored in your browser.
+**Keep video previews out of Images and turn numbered photos into galleries.** Review the matches first. The plugin starts in read-only mode, with all filters off.
 
-![Photo Review in Docker with synthetic data and hidden thumbnails](screenshots/exclusions.png)
+![Galleries tab with three proposed series, image counts and Review buttons](screenshots/series.png)
 
-## Install or update
+*One folder, three suggestions. These screenshots use an isolated Stash Docker library with synthetic images blurred for the demo.*
 
-Use Stash 0.32.1 with local SQLite and Python 3.10+ available to Stash. No pip packages are needed. In Docker, Python must be available **inside the container**. The official x86-64 image tested here already includes it.
+## Get started
 
-1. In **Settings → Plugins → Available Plugins**, add the shared source **NewLouwa** once. Set the local path to `newlouwa` and paste the URL below. Skip this step if you already use this source.
+You need **Stash 0.32.1**, local SQLite and **Python 3.10+** available to Stash. The tested official Docker image includes Python. No pip packages are required.
+
+1. Open **Settings → Plugins → Available Plugins**. Enable Advanced Mode if the tab is hidden.
+2. Add the **NewLouwa** source once with local path `newlouwa`. Skip this step if the shared source is already listed.
 
    ```text
    https://newlouwa.github.io/Stash-Plugins/index.yml
    ```
 
-2. Select **Photo Review / Tri photo**, click **Install**, then refresh the browser.
-3. Open the link beside the plugin name or visit `/photo-review`. Enable **Use French** and refresh for French across the instance.
+3. Select **Photo Review / Tri photo**, click **Install** and refresh your browser. Open the link beside the plugin name or visit `/photo-review` on your Stash server.
 
-**Updates** — In **Installed Plugins**, check for updates, select Photo Review, click **Update** and refresh. If the tab is hidden, enable Advanced Mode.
+## Try it without changing your library
 
-**Already installed?** Keep a single copy of `photo_review`. An installation from the previous source keeps its original source. Back up your Stash configuration, plugin settings and recovery files before switching. Remove only the previous plugin via its original installation method, then install from the shared source. Keep private builds separate.
+1. In **Exclusions**, click **Review** beside **Sprites**. Check the matches before hiding anything.
+2. Click **Visible · hide**, then **Open Images**. Only the main Images list changes. Choose **Hidden · show** to undo it.
+3. Open **Galleries** and select **Review** beside a proposed series. For example, `Solstice_001.jpg` through `Solstice_024.jpg` share a numbered prefix. Inspect the photos and edit the suggested title.
 
-**Manual fallback** — Extract the [release ZIP](https://github.com/NewLouwa/StashPhotoReview/releases/download/v2.0.0-beta.1/photo_review.zip) into a dedicated `photo_review` folder under Plugins, reload plugins and refresh. Manual copies require manual updates.
+![Solstice review with a title field and a disabled creation button](screenshots/review.png)
 
-Tested on Stash 0.32.1 for Windows, Linux x86-64 and official Docker x86-64. The plugin reads the internal SQLite schema, which may change between releases.
+*The button stays disabled until you allow library changes. Creating a gallery links the images without moving the originals.*
 
-## Review your library
+To create the gallery, back up your database, enable **Enable library changes** in plugin settings, refresh and select **Confirm and create**. Leave deletion off. You can disable changes again immediately.
 
-- **Exclusions** previews matches in pages of 24. Toggle each rule separately. Rules use filenames and folder names, including future imports. They can match real photos. Only the main Images list is filtered.
-- **Sprites** lists names ending in `_sprite.jpg`. Review the file before making any change. The plugin requires a single source file, one matching video stem, an identical generated JPEG and a corresponding VTT with sprite coordinates. Ambiguous matches are blocked.
-- **Galleries** groups at least five eligible images per folder by a date in the filename or a common prefix followed by a number. Dates may reflect an import. Review every group before creating it. The originals stay in place. Existing manual galleries are excluded. A partial operation can be resumed after refresh.
-- **Safeguards** displays the configured defaults for generation and scanning. Missing values appear as unspecified.
-- **Backups** restores an original file to its former path if that path is free. Scan its folder afterwards. Metadata and associations require manual recovery.
+## Settings and limits
 
-## Changes and recovery
+| Control | What to expect |
+| --- | --- |
+| Exclusions | Each browser remembers its own rules. Filenames and folder names can match real photos, including future imports. Review the broad Movies rule carefully. |
+| Galleries | At least five eligible images in one folder with a shared date or numbered prefix. A filename date may be an import date. Images in other manual galleries are skipped. |
+| Use French | Switches the whole plugin instance to French after a refresh. English is the default. |
+| Disable thumbnails | Keeps links available. The blur in these illustrations is for the demo only. |
+| Safeguards | Shows scan and generation defaults without changing them. |
 
-Back up the library and database first. Enable **Enable library changes** for gallery creation and recovery. Sprite deletion requires a second setting, **Allow verified copy deletion**, an empty job queue and a typed confirmation. Keep both settings off on shared or untrusted instances. Read [the safety notes](SECURITY.md) before use.
+**Deleting a copy also removes its record and associations.** A sprite is a grid of video frames used to preview playback. Only a single source copy matching a unique video, its generated sprite and a VTT timing file can pass verification. Deletion also requires a second opt-in, an empty job queue and typed confirmation. **Backups** can restore a missing file. Rescan its folder and recover metadata manually. Read [Safety](SECURITY.md) first.
 
-## Development
+## Update and troubleshoot
 
-Run `python -m unittest discover -s tests`, `node --check src/review.js` and `python build.py`. The build creates a ZIP and a checksum index under `dist/`. Use disposable media and a separate database for integration tests. [Contribution guide](CONTRIBUTING.md).
+- **Update** from **Installed Plugins → Check for updates → Photo Review → Update**, then refresh.
+- **No update offered?** Check the original package source. To switch from a manual or older source, back up settings and recovery files, remove the old plugin through its original installation method and install from the shared source. Keep only one copy of `photo_review`.
+- **No suggestions?** Check the filename pattern, folder and minimum count. After an interrupted creation, refresh and review the incomplete group before resuming.
+- **Cannot run the plugin?** Verify Python inside the Stash environment and read access to the SQLite database. Docker users should persist the configuration directory for recovery files.
+- **Manual fallback** — Extract the [beta ZIP](https://github.com/NewLouwa/StashPhotoReview/releases/download/v2.0.0-beta.1/photo_review.zip) into a dedicated `photo_review` folder under Plugins. Reload plugins and refresh. Manual copies need manual updates.
+
+Integration tested with synthetic media on Stash 0.32.1 for Windows, Linux x86-64 and official Docker x86-64. The plugin reads Stash’s internal SQLite schema. Other versions, ARM, macOS, authenticated proxies and network storage remain unverified.
+
+[Report an issue](https://github.com/NewLouwa/StashPhotoReview/issues) · [Contribute](CONTRIBUTING.md)
